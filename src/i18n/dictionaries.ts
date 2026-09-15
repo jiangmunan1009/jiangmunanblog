@@ -11,6 +11,11 @@ export type Dictionary = {
   home: {
     latest: string;
     allPosts: string;
+    kicker: string;
+    about: string;
+    browseTags: string;
+    name: string;
+    bio: string[];
   };
   post: {
     publishedOn: string;
@@ -26,6 +31,8 @@ export type Dictionary = {
   list: {
     title: string;
     empty: string;
+    unit: string;
+    readMore: string;
   };
   tags: {
     title: string;
@@ -69,6 +76,14 @@ const zh: Dictionary = {
   home: {
     latest: '最新文章',
     allPosts: '查看全部',
+    kicker: '技术笔记 · 工程实践 · 长期主义',
+    about: '关于我',
+    browseTags: '浏览标签',
+    name: 'Jiang',
+    bio: [
+      '我是一名营销人员，目前主要在做 SEO，偶尔制作一些工具，平时关注搜索引擎、网站制作和人工智能。',
+      '这个博客主要记录我的思考、项目，以及一些长期感兴趣的话题。',
+    ],
   },
   post: {
     publishedOn: '发布于',
@@ -84,6 +99,8 @@ const zh: Dictionary = {
   list: {
     title: '全部文章',
     empty: '暂无文章。',
+    unit: '篇',
+    readMore: '阅读全文',
   },
   tags: {
     title: '标签',
@@ -127,6 +144,14 @@ const en: Dictionary = {
   home: {
     latest: 'Latest posts',
     allPosts: 'View all',
+    kicker: 'Notes · Engineering · Long-form',
+    about: 'About me',
+    browseTags: 'Browse tags',
+    name: 'Jiang',
+    bio: [
+      "I'm a marketer. I spend most of my time on SEO, build the occasional tool, and follow search engines, web development, and AI.",
+      'This blog is where I record my thoughts, projects, and topics I keep coming back to.',
+    ],
   },
   post: {
     publishedOn: 'Published on',
@@ -142,6 +167,8 @@ const en: Dictionary = {
   list: {
     title: 'All posts',
     empty: 'No posts yet.',
+    unit: 'posts',
+    readMore: 'Read more',
   },
   tags: {
     title: 'Tags',

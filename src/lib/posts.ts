@@ -14,6 +14,7 @@ export type PostMeta = {
   updated: string | null;
   summary: string;
   tags: string[];
+  section: string | null;
   draft: boolean;
   readingMinutes: number;
 };
@@ -92,6 +93,7 @@ function parsePost(locale: Locale, slug: string): PostMeta | null {
           ? data.description
           : excerpt(content),
     tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
+    section: typeof data.section === 'string' && data.section.trim() ? data.section.trim() : null,
     draft: Boolean(data.draft),
     readingMinutes: readingMinutes(content),
   };
@@ -138,6 +140,10 @@ export function getAllTags(locale: Locale): { tag: string; count: number }[] {
 
 export function getPostsByTag(locale: Locale, tag: string): PostMeta[] {
   return getAllPosts(locale).filter((post) => post.tags.includes(tag));
+}
+
+export function getPostsBySection(locale: Locale, section: string): PostMeta[] {
+  return getAllPosts(locale).filter((post) => post.section === section);
 }
 
 export function getAdjacentPosts(

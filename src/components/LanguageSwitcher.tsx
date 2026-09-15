@@ -14,9 +14,9 @@ export function LanguageSwitcher({ locale }: { locale: Locale }) {
   return (
     <Link
       href={href}
-      className="icon-button"
-      aria-label={`${localeNames[target]}`}
+      aria-label={localeNames[target]}
       title={localeNames[target]}
+      className="inline-flex h-8 min-w-8 items-center justify-center rounded-md border border-neutral-200 px-2 text-xs font-medium text-neutral-500 transition-colors hover:border-neutral-300 hover:text-neutral-900 dark:border-neutral-800 dark:text-neutral-400 dark:hover:border-neutral-700 dark:hover:text-neutral-100"
     >
       {target === 'en' ? 'EN' : '中'}
     </Link>

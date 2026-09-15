@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { locales, type Locale } from '@/i18n/config';
+import { sectionSlugs } from '@/i18n/sections';
 import { getAllPosts, getAllTags } from '@/lib/posts';
 import { siteConfig } from '@/site.config';
 import { absoluteUrl, localizePath } from '@/lib/urls';
@@ -38,7 +39,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   for (const locale of locales) {
     entries.push(entry(locale, '', now, languagesFor(() => '')));
-    for (const path of ['posts', 'tags', 'about']) {
+    for (const path of ['posts', 'tags', 'about', ...sectionSlugs]) {
       entries.push(entry(locale, path, now, languagesFor(() => path)));
     }
 

@@ -17,25 +17,41 @@ export function PostList({
   const dict = getDictionary(locale);
 
   if (posts.length === 0) {
-    return <p className="empty-state">{dict.list.empty}</p>;
+    return (
+      <p className="text-sm text-neutral-500 dark:text-neutral-400">{dict.list.empty}</p>
+    );
   }
 
   return (
-    <ul className="post-list">
+    <ul className="flex flex-col gap-4">
       {posts.map((post) => (
-        <li key={post.slug} className="post-list__item">
-          <h2 className="post-list__title">
-            <Link href={localizePath(locale, `posts/${post.slug}`)}>{post.title}</Link>
-          </h2>
-          <div className="post-list__meta">
-            <time dateTime={post.date}>{formatDate(post.date, locale)}</time>
+        <li
+          key={post.slug}
+          className="border border-neutral-200 bg-neutral-100 p-5 sm:p-6 dark:border-neutral-800 dark:bg-neutral-900"
+        >
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-neutral-500 dark:text-neutral-400">
+            <time dateTime={post.date} className="font-mono tabular-nums">
+              {formatDate(post.date, locale)}
+            </time>
+            <span className="h-1 w-1 rounded-full bg-neutral-300 dark:bg-neutral-600" />
             <span>
               {post.readingMinutes} {dict.post.minutes}
             </span>
-            {post.tags.length > 0 ? <span>{post.tags.join(' · ')}</span> : null}
           </div>
+
+          <h3 className="mt-1.5 text-lg leading-snug font-semibold">
+            <Link
+              href={localizePath(locale, `posts/${post.slug}`)}
+              className="text-neutral-900 hover:underline dark:text-neutral-50"
+            >
+              {post.title}
+            </Link>
+          </h3>
+
           {showSummary && post.summary ? (
-            <p className="post-list__summary">{post.summary}</p>
+            <p className="mt-1.5 text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
+              {post.summary}
+            </p>
           ) : null}
         </li>
       ))}

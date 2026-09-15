@@ -35,21 +35,32 @@ export default async function TagsPage({
   const tags = getAllTags(locale);
 
   return (
-    <>
-      <h1 className="page-title">{dict.tags.title}</h1>
+    <div className="mx-auto max-w-4xl">
+      <header className="mb-8">
+        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+          {dict.tags.title}
+        </h1>
+        <div className="mt-5 h-px bg-neutral-200 dark:bg-neutral-800" />
+      </header>
+
       {tags.length === 0 ? (
-        <p className="empty-state">{dict.list.empty}</p>
+        <p className="py-6 text-sm text-neutral-500 dark:text-neutral-400">{dict.list.empty}</p>
       ) : (
-        <ul className="tag-list" style={{ marginTop: '1.5rem', gap: '0.6rem' }}>
+        <div className="flex flex-wrap gap-2.5">
           {tags.map(({ tag, count }) => (
-            <li key={tag}>
-              <Link className="tag" href={localizePath(locale, `tags/${tag}`)}>
-                {tag} ({count})
-              </Link>
-            </li>
+            <Link
+              key={tag}
+              href={localizePath(locale, `tags/${tag}`)}
+              className="flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-sm text-neutral-600 hover:border-neutral-400 hover:text-neutral-900 dark:border-neutral-800 dark:bg-neutral-900/40 dark:text-neutral-300 dark:hover:border-neutral-600 dark:hover:text-white"
+            >
+              <span>{tag}</span>
+              <span className="rounded-full bg-neutral-100 px-1.5 text-xs tabular-nums text-neutral-400 dark:bg-neutral-800 dark:text-neutral-500">
+                {count}
+              </span>
+            </Link>
           ))}
-        </ul>
+        </div>
       )}
-    </>
+    </div>
   );
 }

@@ -34,11 +34,17 @@ export default async function PostsPage({
   const posts = getAllPosts(locale);
 
   return (
-    <>
-      <h1 className="page-title">{dict.list.title}</h1>
-      <div style={{ marginTop: '1.5rem' }}>
-        <PostList posts={posts} locale={locale} />
-      </div>
-    </>
+    <div className="mx-auto max-w-4xl">
+      <header className="mb-8">
+        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+          {dict.list.title}
+        </h1>
+        <p className="mt-2 text-sm text-neutral-400 dark:text-neutral-500">
+          {posts.length} {dict.list.unit}
+        </p>
+        <div className="mt-5 h-px bg-neutral-200 dark:bg-neutral-800" />
+      </header>
+      <PostList posts={posts} locale={locale} />
+    </div>
   );
 }

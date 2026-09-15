@@ -35,9 +35,16 @@ export default async function SearchPage({
   const dict = getDictionary(locale);
 
   return (
-    <div data-pagefind-ignore>
-      <h1 className="page-title">{dict.search.title}</h1>
-      <p className="page-intro">{dict.search.hint}</p>
+    <div className="mx-auto max-w-4xl" data-pagefind-ignore>
+      <header className="mb-8">
+        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+          {dict.search.title}
+        </h1>
+        <p className="mt-2 text-sm text-neutral-400 dark:text-neutral-500">
+          {dict.search.hint}
+        </p>
+        <div className="mt-5 h-px bg-neutral-200 dark:bg-neutral-800" />
+      </header>
       <Search placeholder={dict.search.placeholder} />
     </div>
   );

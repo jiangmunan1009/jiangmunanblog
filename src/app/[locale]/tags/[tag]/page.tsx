@@ -42,13 +42,13 @@ export default async function TagPage({
   const posts = getPostsByTag(locale, tag);
 
   return (
-    <>
-      <h1 className="page-title">
-        {dict.tags.postsWithTag}: {tag}
-      </h1>
-      <div style={{ marginTop: '1.5rem' }}>
-        <PostList posts={posts} locale={locale} />
-      </div>
-    </>
+    <div className="mx-auto max-w-4xl">
+      <header className="mb-8">
+        <p className="eyebrow">{dict.tags.title}</p>
+        <h1 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">{tag}</h1>
+        <div className="mt-5 h-px bg-neutral-200 dark:bg-neutral-800" />
+      </header>
+      <PostList posts={posts} locale={locale} />
+    </div>
   );
 }

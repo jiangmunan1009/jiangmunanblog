@@ -1,8 +1,5 @@
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { isLocale, localeMeta } from '@/i18n/config';
-import { getDictionary } from '@/i18n/dictionaries';
-import { localizePath } from '@/lib/urls';
 import { getAllPosts } from '@/lib/posts';
 import { PostList } from '@/components/PostList';
 import { languageAlternates, localizedMetadata } from '@/lib/metadata';
@@ -30,18 +27,11 @@ export default async function HomePage({
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
 
-  const dict = getDictionary(locale);
-  const posts = getAllPosts(locale).slice(0, 10);
+  const posts = getAllPosts(locale);
 
   return (
-    <>
-      <h1 className="page-title">{localeMeta[locale].title}</h1>
-      <p className="page-intro">{localeMeta[locale].description}</p>
-      <div className="section-heading">
-        <span>{dict.home.latest}</span>
-        <Link href={localizePath(locale, 'posts')}>{dict.home.allPosts}</Link>
-      </div>
+    <div className="flex max-w-2xl flex-1 flex-col">
       <PostList posts={posts} locale={locale} />
-    </>
+    </div>
   );
 }
