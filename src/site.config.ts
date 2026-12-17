@@ -1,5 +1,5 @@
 export const siteConfig = {
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://jiangmunan.blog').replace(/\/$/, ''),
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.jiangmunan.blog').replace(/\/$/, ''),
   author: 'Jiangmunan',
   email: 'jiangmunan1009@gmail.com',
   social: {

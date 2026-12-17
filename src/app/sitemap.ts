@@ -39,7 +39,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   for (const locale of locales) {
     entries.push(entry(locale, '', now, languagesFor(() => '')));
-    for (const path of ['posts', 'tags', 'about', ...sectionSlugs]) {
+    for (const path of ['posts', 'tags', ...sectionSlugs]) {
       entries.push(entry(locale, path, now, languagesFor(() => path)));
     }
 

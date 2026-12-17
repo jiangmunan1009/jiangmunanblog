@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>内容</title>
+    <style>
+      :root {
+        --bg: #ffffff;
+        --line: #e7e3dd;
+        --text: #1f1c19;
+        --muted: #8a8178;
+        --soft: #f6f4f1;
+      }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        font: 13px/1.6 -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+        color: var(--text);
+        background: var(--bg);
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        height: 100vh;
+        overflow: hidden;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 10px 16px;
+        border-bottom: 1px solid var(--line);
+      }
+      header .brand { font-weight: 600; letter-spacing: .04em; }
+      .seg { display: flex; gap: 2px; }
+      .seg button {
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        padding: 4px 10px;
+        cursor: pointer;
+        font: inherit;
+        border-radius: 4px;
+      }
+      .seg button[aria-pressed="true"] { background: var(--soft); color: var(--text); font-weight: 600; }
+      .grow { flex: 1; }
+      button.act {
+        border: 1px solid var(--line);
+        background: #fff;
+        color: var(--text);
+        padding: 5px 12px;
+        border-radius: 4px;
+        cursor: pointer;
+        font: inherit;
+      }
+      button.act:hover { border-color: #cdc6bd; }
+      button.act.primary { background: var(--text); color: #fff; border-color: var(--text); }
+      button.act.danger { color: #b42318; }
+
+      .meta {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 10px 16px;
+        border-bottom: 1px solid var(--line);
+      }
+      .meta input, .meta select {
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        padding: 5px 8px;
+        font: inherit;
+        color: var(--text);
+        background: #fff;
+      }
+      .meta input:focus, .meta select:focus, textarea:focus { outline: 2px solid #d8d1c7; outline-offset: 0; }
+      #slug { width: 170px; }
+      #title { flex: 1; min-width: 200px; }
+      #date { width: 140px; }
+      #tags { width: 190px; }
+      .chk { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
+      .chk input { accent-color: var(--text); }
+
+      main {
+        flex: 1;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr);
+        min-height: 0;
+      }
+      .editor-pane {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        min-height: 0;
+        border-right: 1px solid var(--line);
+      }
+      #body {
+        flex: 1;
+        border: 0;
+        padding: 16px;
+        resize: none;
+        font: 13px/1.7 ui-monospace, Menlo, Consolas, monospace;
+        color: var(--text);
+        background: #fff;
+        width: 100%;
+        min-height: 0;
+      }
+      .editor-foot {
+        display: flex;
+        align-items: center;
+        padding: 5px 10px;
+        border-top: 1px solid var(--line);
+      }
+      #preview { border: 0; display: block; width: 100%; height: 100%; background: #fff; }
+
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 8px 16px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 38px;
+      }
+      #status { color: var(--muted); }
+      #status.err { color: #b42318; }
+      #gitOut {
+        display: none;
+        position: absolute;
+        left: 16px;
+        right: 16px;
+        bottom: 46px;
+        max-height: 40vh;
+        overflow: auto;
+        margin: 0;
+        padding: 12px;
+        background: #1f1c19;
+        color: #ece8e3;
+        border-radius: 6px;
+        font: 12px/1.5 ui-monospace, Menlo, Consolas, monospace;
+        white-space: pre-wrap;
+      }
+      body.mode-templates .meta,
+      body.mode-templates #preview,
+      body.mode-templates #newBtn,
+      body.mode-templates #deleteBtn,
+      body.mode-templates .editor-foot { display: none; }
+      body.mode-templates main { grid-template-columns: minmax(0, 1fr); }
+      body.mode-templates .editor-pane { border-right: 0; }
+      .workspace {
+        display: grid;
+        grid-template-columns: 220px minmax(0, 1fr);
+        min-height: 0;
+      }
+      .sidebar {
+        border-right: 1px solid var(--line);
+        overflow-y: auto;
+      }
+      .pane {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        min-height: 0;
+      }
+      .item {
+        display: block;
+        width: 100%;
+        text-align: left;
+        border: 0;
+        border-bottom: 1px solid var(--line);
+        background: transparent;
+        padding: 8px 12px;
+        cursor: pointer;
+        color: var(--muted);
+        font: inherit;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .item[aria-current="true"] { color: var(--text); font-weight: 600; background: var(--soft); }
+      .item .draft { color: #b42318; }
+      @media (max-width: 900px) {
+        .workspace { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+        .sidebar { border-right: 0; border-bottom: 1px solid var(--line); max-height: 150px; }
+        main { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
+        .editor-pane { border-right: 0; border-bottom: 1px solid var(--line); }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="seg" id="modeTabs">
+        <button data-mode="posts" aria-pressed="true">文章管理</button>
+        <button data-mode="templates" aria-pressed="false">模板编辑</button>
+      </div>
+      <span class="grow"></span>
+      <button class="act" id="newBtn">新建</button>
+      <button class="act primary" id="saveBtn">保存</button>
+      <button class="act" id="gitBtn">提交推送</button>
+    </header>
+
+    <div class="workspace">
+      <nav class="sidebar" id="list" aria-label="文章列表"></nav>
+      <div class="pane">
+    <div class="meta">
+      <input id="slug" placeholder="slug" />
+      <input id="title" placeholder="标题" />
+      <input id="date" type="date" />
+      <select id="section">
+        <option value="">分类：无</option>
+        <option value="seo">SEO</option>
+        <option value="ai">AI</option>
+        <option value="ideas">想法</option>
+        <option value="tools">工具</option>
+        <option value="learning">学习</option>
+        <option value="docs">文档</option>
+      </select>
+      <input id="tags" placeholder="标签, 逗号分隔" />
+      <label class="chk"><input type="checkbox" id="draft" /> 草稿</label>
+      <input id="summary" placeholder="摘要（可选）" style="flex: 1; min-width: 220px" />
+      <span class="grow"></span>
+      <button class="act danger" id="deleteBtn">删除</button>
+    </div>
+
+    <main>
+      <div class="editor-pane">
+        <textarea id="body" spellcheck="false" placeholder="Markdown 正文…"></textarea>
+        <div class="editor-foot">
+          <div class="seg" id="localeTabs">
+            <button data-locale="zh" aria-pressed="true">中文</button>
+            <button data-locale="en" aria-pressed="false">EN</button>
+          </div>
+        </div>
+      </div>
+      <iframe id="preview" title="预览"></iframe>
+    </main>
+      </div>
+    </div>
+
+    <footer>
+      <span id="status"></span>
+    </footer>
+    <pre id="gitOut"></pre>
+
+    <script>
+      const API_BASE = location.pathname.startsWith('/admin') ? '/admin/api' : '/api';
+      const state = { mode: 'posts', type: 'posts', locale: 'zh', originalSlug: null, filePath: null };
+      const $ = (id) => document.getElementById(id);
+      let proseClasses = '';
+      let hasSiteCss = false;
+      let online = false;
+      let previewTimer = null;
+
+      function setStatus(text, isError) {
+        $('status').textContent = text || '';
+        $('status').className = isError ? 'err' : '';
+      }
+
+      async function api(path, options = {}) {
+        const res = await fetch(API_BASE + path, {
+          ...options,
+          headers: { ...(options.headers || {}), 'X-Admin-Request': '1' },
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || 'HTTP ' + res.status);
+        return data;
+      }
+
+      async function loadMeta() {
+        const meta = await api('/meta');
+        proseClasses = meta.proseClasses;
+        hasSiteCss = meta.hasSiteCss;
+        online = Boolean(meta.online);
+        if (online) {
+          $('gitBtn').style.display = 'none';
+          setStatus('线上模式：保存即提交到 GitHub，等待自动构建部署');
+        } else if (!hasSiteCss) {
+          setStatus('预览为基础样式：运行一次 npm run build 后即可与线上完全一致');
+        }
+      }
+
+      async function loadList() {
+        const data = await api('/list?type=' + state.type + '&locale=' + state.locale);
+        const list = $('list');
+        list.innerHTML = '';
+        for (const item of data.items) {
+          const btn = document.createElement('button');
+          btn.className = 'item';
+          btn.setAttribute('aria-current', item.slug === state.originalSlug ? 'true' : 'false');
+          btn.textContent = item.title || item.slug;
+          if (item.draft) {
+            const tag = document.createElement('span');
+            tag.className = 'draft';
+            tag.textContent = ' ·草稿';
+            btn.appendChild(tag);
+          }
+          btn.addEventListener('click', () => openItem(item.slug));
+          list.appendChild(btn);
+        }
+      }
+
+      function fillForm(data) {
+        const fm = data.frontmatter || {};
+        $('slug').value = data.slug || '';
+        $('title').value = fm.title || '';
+        $('date').value = fm.date || '';
+        $('tags').value = (fm.tags || []).join(', ');
+        $('section').value = fm.section || '';
+        $('draft').checked = Boolean(fm.draft);
+        $('summary').value = fm.summary || '';
+        $('body').value = data.body || '';
+        schedulePreview();
+      }
+
+      async function openItem(slug) {
+        const data = await api('/item?type=' + state.type + '&locale=' + state.locale + '&slug=' + encodeURIComponent(slug));
+        state.originalSlug = slug;
+        fillForm({ ...data, slug });
+        setStatus('已载入 ' + slug);
+        loadList();
+      }
+
+      function newItem() {
+        state.originalSlug = null;
+        fillForm({ slug: '', frontmatter: { date: new Date().toISOString().slice(0, 10) }, body: '' });
+        $('slug').focus();
+        setStatus('新建');
+        loadList();
+      }
+
+      async function loadTemplates() {
+        const data = await api('/templates');
+        const list = $('list');
+        list.innerHTML = '';
+        for (const item of data.items) {
+          const btn = document.createElement('button');
+          btn.className = 'item';
+          btn.setAttribute('aria-current', item.path === state.filePath ? 'true' : 'false');
+          btn.textContent = item.label;
+          btn.title = item.path;
+          btn.addEventListener('click', () => openFile(item.path));
+          list.appendChild(btn);
+        }
+      }
+
+      async function openFile(filePath) {
+        const data = await api('/file?path=' + encodeURIComponent(filePath));
+        state.filePath = filePath;
+        $('body').value = data.content || '';
+        setStatus('已载入 ' + filePath);
+        loadTemplates();
+      }
+
+      async function setMode(mode) {
+        state.mode = mode;
+        document.body.className = mode === 'templates' ? 'mode-templates' : '';
+        if (mode === 'templates') {
+          state.filePath = null;
+          $('body').value = '';
+          $('body').placeholder = '选择左侧模板文件后在此编辑代码…';
+          await loadTemplates();
+          setStatus(online ? '模板模式：保存后将直接提交到 GitHub，等待自动构建部署。' : '模板模式：保存后本地 dev 会热更新；线上需提交推送。');
+        } else {
+          state.originalSlug = null;
+          $('body').placeholder = 'Markdown 正文…';
+          await loadList();
+          setStatus('');
+        }
+      }
+
+      function collect() {
+        const tags = $('tags').value.split(/[,，]/).map((t) => t.trim()).filter(Boolean);
+        return {
+          type: state.type,
+          locale: state.locale,
+          slug: $('slug').value.trim(),
+          originalSlug: state.originalSlug,
+          frontmatter: {
+            title: $('title').value.trim(),
+            date: $('date').value,
+            summary: $('summary').value.trim(),
+            tags,
+            section: $('section').value,
+            draft: $('draft').checked,
+          },
+          content: $('body').value,
+        };
+      }
+
+      async function save() {
+        if (state.mode === 'templates') {
+          if (!state.filePath) { setStatus('请先在左侧选择一个模板文件', true); return; }
+          try {
+            await api('/file', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ path: state.filePath, content: $('body').value }),
+            });
+            setStatus(
+              online
+                ? '已提交到 GitHub：' + state.filePath + '（等待自动构建部署）'
+                : '已保存 ' + state.filePath + '（运行 npm run dev 或提交推送后生效）',
+            );
+          } catch (e) {
+            setStatus('保存失败：' + e.message, true);
+          }
+          return;
+        }
+
+        const payload = collect();
+        if (!payload.slug) { setStatus('请先填写 slug', true); return; }
+        try {
+          await api('/item', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          state.originalSlug = payload.slug;
+          setStatus(
+            (online ? '已提交到 GitHub：' : '已保存 ') +
+              'content/' + state.type + '/' + state.locale + '/' + payload.slug + '.md',
+          );
+          loadList();
+        } catch (e) {
+          setStatus('保存失败：' + e.message, true);
+        }
+      }
+
+      async function remove() {
+        if (!state.originalSlug) { setStatus('没有可删除的文件', true); return; }
+        if (!confirm('删除 ' + state.originalSlug + '.md ？')) return;
+        try {
+          await api('/delete', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ type: state.type, locale: state.locale, slug: state.originalSlug }),
+          });
+          setStatus((online ? '已从 GitHub 删除 ' : '已删除 ') + state.originalSlug);
+          newItem();
+        } catch (e) {
+          setStatus('删除失败：' + e.message, true);
+        }
+      }
+
+      async function gitSync() {
+        const message = prompt('提交说明（可留空）', '') ?? null;
+        if (message === null) return;
+        const box = $('gitOut');
+        box.style.display = 'block';
+        box.textContent = '正在提交并推送…';
+        try {
+          const data = await api('/git', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message }),
+          });
+          box.textContent = data.output || '(无输出)';
+          setStatus(data.ok ? '已提交并推送，Cloudflare 会自动重建' : 'git 执行完成，见输出', !data.ok);
+        } catch (e) {
+          box.textContent = '失败：' + e.message;
+          setStatus('git 失败：' + e.message, true);
+        }
+      }
+
+      function schedulePreview() {
+        if (state.mode !== 'posts') return;
+        clearTimeout(previewTimer);
+        previewTimer = setTimeout(updatePreview, 250);
+      }
+
+      function esc(text) {
+        return String(text)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      }
+
+      async function updatePreview() {
+        if (state.mode !== 'posts') return;
+        let html = '';
+        try {
+          const result = await api('/preview', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ content: $('body').value }),
+          });
+          html = result.html;
+        } catch (e) {
+          html = '<p style="color:#b42318">预览失败：' + e.message + '</p>';
+        }
+        const title = $('title').value.trim();
+        const summary = $('summary').value.trim();
+        const header =
+          '<header class="mb-10">' +
+          (title ? '<h1 class="text-3xl leading-tight font-bold tracking-tight sm:text-[2.6rem]">' + esc(title) + '</h1>' : '') +
+          (summary ? '<p class="mt-4 font-serif text-lg leading-relaxed text-neutral-500">' + esc(summary) + '</p>' : '') +
+          '<div class="mt-8 h-px bg-neutral-200"></div>' +
+          '</header>';
+        const doc =
+          '<!doctype html><html><head><meta charset="utf-8">' +
+          '<meta name="viewport" content="width=device-width, initial-scale=1">' +
+          '<link rel="stylesheet" href="/site.css"></head>' +
+          '<body class="bg-canvas font-sans text-neutral-900">' +
+          '<div class="mx-auto max-w-3xl px-6 py-10">' +
+          header +
+          '<article class="' + proseClasses + '">' + html + '</article>' +
+          '</div></body></html>';
+        $('preview').srcdoc = doc;
+      }
+
+      $('modeTabs').addEventListener('click', (e) => {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        [...document.querySelectorAll('#modeTabs button')].forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        setMode(btn.dataset.mode);
+      });
+
+      $('localeTabs').addEventListener('click', (e) => {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        state.locale = btn.dataset.locale;
+        [...document.querySelectorAll('#localeTabs button')].forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        state.originalSlug = null;
+        loadList();
+      });
+
+      $('newBtn').addEventListener('click', newItem);
+      $('saveBtn').addEventListener('click', save);
+      $('deleteBtn').addEventListener('click', remove);
+      $('gitBtn').addEventListener('click', gitSync);
+      $('body').addEventListener('input', schedulePreview);
+      ['title', 'summary', 'date', 'tags', 'section', 'draft'].forEach((id) => $(id).addEventListener('input', schedulePreview));
+
+      (async () => {
+        await loadMeta();
+        await loadList();
+        schedulePreview();
+      })();
+    </script>
+  </body>
+</html>

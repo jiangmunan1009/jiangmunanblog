@@ -8,11 +8,8 @@ import {
 } from '@/i18n/sections';
 import { getDictionary } from '@/i18n/dictionaries';
 import { getPostsBySection } from '@/lib/posts';
-import { getPage } from '@/lib/pages';
 import { localizePath } from '@/lib/urls';
 import { PostList } from './PostList';
-import { LanguageSwitcher } from './LanguageSwitcher';
-import { ThemeToggle } from './ThemeToggle';
 
 export async function CategoryPage({
   locale,
@@ -25,7 +22,6 @@ export async function CategoryPage({
 }) {
   const dict = getDictionary(locale);
   const posts = getPostsBySection(locale, slug);
-  const intro = await getPage(locale, slug);
 
   return (
     <div className="mx-auto w-full max-w-3xl">
@@ -53,10 +49,6 @@ export async function CategoryPage({
             {sectionLabels[locale][item]}
           </Link>
         ))}
-        <span className="ml-auto flex items-center gap-2">
-          <LanguageSwitcher locale={locale} />
-          <ThemeToggle label={dict.theme.toggle} />
-        </span>
       </nav>
 
       <header className="mb-10">
@@ -67,13 +59,6 @@ export async function CategoryPage({
           {sectionDescriptions[locale][slug]}
         </p>
       </header>
-
-      {intro ? (
-        <div
-          className="article-prose prose prose-neutral mb-12 max-w-none dark:prose-invert"
-          dangerouslySetInnerHTML={{ __html: intro.html }}
-        />
-      ) : null}
 
       {children}
 

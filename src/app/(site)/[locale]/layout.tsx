@@ -2,8 +2,11 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Nunito, DM_Serif_Display } from 'next/font/google';
 import { isLocale, locales, localeMeta, type Locale } from '@/i18n/config';
+import { getDictionary } from '@/i18n/dictionaries';
 import { siteConfig } from '@/site.config';
-import '../globals.css';
+import { LanguageSwitcher } from '@/components/LanguageSwitcher';
+import { ThemeToggle } from '@/components/ThemeToggle';
+import '../../globals.css';
 
 const nunito = Nunito({
   subsets: ['latin'],
@@ -66,6 +69,8 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
 
+  const dict = getDictionary(locale);
+
   return (
     <html
       lang={htmlLang[locale]}
@@ -86,6 +91,11 @@ export default async function LocaleLayout({
       </head>
       <body className="flex min-h-screen flex-col">
         <main className="flex flex-1 flex-col px-5 py-12 sm:px-6 sm:py-16">{children}</main>
+        <div className="mx-auto flex w-full max-w-6xl items-center justify-center gap-5 px-5 pt-4 pb-10 sm:px-6">
+          <LanguageSwitcher locale={locale} />
+          <span aria-hidden className="h-3 w-px bg-neutral-200 dark:bg-neutral-800" />
+          <ThemeToggle label={dict.theme.toggle} />
+        </div>
       </body>
     </html>
   );

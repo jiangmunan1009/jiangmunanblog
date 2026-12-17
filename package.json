@@ -4,8 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build && pagefind --site out",
+    "build": "next build && pagefind --site out && node scripts/prepare-admin.mjs",
     "preview": "npx serve out",
+    "admin": "node scripts/admin.mjs --open",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

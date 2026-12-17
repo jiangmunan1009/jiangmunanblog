@@ -13,7 +13,7 @@ export default async function SiteLayout({
   if (!isLocale(locale)) notFound();
 
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-12 lg:grid lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-12">
+    <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-12 lg:grid lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-24">
       <Sidebar locale={locale} />
       <div className="flex min-w-0 flex-col">{children}</div>
     </div>

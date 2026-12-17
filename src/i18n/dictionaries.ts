@@ -5,14 +5,12 @@ export type Dictionary = {
     home: string;
     posts: string;
     tags: string;
-    about: string;
     search: string;
   };
   home: {
     latest: string;
     allPosts: string;
     kicker: string;
-    about: string;
     browseTags: string;
     name: string;
     bio: string[];
@@ -39,9 +37,6 @@ export type Dictionary = {
     all: string;
     postsWithTag: string;
     empty: string;
-  };
-  about: {
-    title: string;
   };
   search: {
     title: string;
@@ -70,14 +65,12 @@ const zh: Dictionary = {
     home: '首页',
     posts: '文章',
     tags: '标签',
-    about: '关于',
     search: '搜索',
   },
   home: {
     latest: '最新文章',
     allPosts: '查看全部',
     kicker: '技术笔记 · 工程实践 · 长期主义',
-    about: '关于我',
     browseTags: '浏览标签',
     name: 'Jiang',
     bio: [
@@ -108,9 +101,6 @@ const zh: Dictionary = {
     postsWithTag: '标签',
     empty: '该标签下暂无文章。',
   },
-  about: {
-    title: '关于',
-  },
   search: {
     title: '搜索',
     placeholder: '输入关键词…',
@@ -138,14 +128,12 @@ const en: Dictionary = {
     home: 'Home',
     posts: 'Posts',
     tags: 'Tags',
-    about: 'About',
     search: 'Search',
   },
   home: {
     latest: 'Latest posts',
     allPosts: 'View all',
     kicker: 'Notes · Engineering · Long-form',
-    about: 'About me',
     browseTags: 'Browse tags',
     name: 'Jiang',
     bio: [
@@ -175,9 +163,6 @@ const en: Dictionary = {
     all: 'All',
     postsWithTag: 'Tag',
     empty: 'No posts with this tag yet.',
-  },
-  about: {
-    title: 'About',
   },
   search: {
     title: 'Search',
